@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Portfolio Daphné Sillé</title>
+<meta name="claude:search" content="Portfolio en ligne d'une étudiante éducatrice spécialisée (DE, promo 2024-2027) : profil, scolarité, expériences, et trois stages rangés dans un classeur à onglets avec tableaux de suivi, retours des tuteurs et pépites de stage. Style carnet créatif rose pâle et bleu vif, gros titres arrondis, étoiles roses dessinées à la main et polaroïds illustrés.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Titan+One&family=Unbounded:wght@900&family=Gochi+Hand&family=Nunito:ital,wght@0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE  carnet créatif joyeux mais posé : un portfolio d'étudiante, lisible par un jury
+   IDEA   un scrapbook d'éduc : gros titres en pâte à modeler, étoiles au feutre rose, polaroïds scotchés
+   PICTURE "portfolio" géant dont le o est un ballon d'enfant, puis polaroïds illustrés (cerf-volant, cubes)
+   COLOUR rose pâle #fbe9ea dominant, bleu vif #2b86c5 en bandes pleines, rose bonbon #ef5f9c en accent
+   TYPE   Titan One (titres minuscules) + Nunito (texte) + Gochi Hand (petites étiquettes manuscrites)
+   LAYOUT bandes pleine largeur alternées rose / bleu ; titre géant centré ; deux colonnes qui s'empilent sous 760px */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbe9ea,#14243a);
+--ink:light-dark(#12395c,#f6e9ee);
+--soft:light-dark(#3d5f80,#c9d6e6);
+--blue:light-dark(#2b86c5,#6fb6ea);
+--band:light-dark(#2b86c5,#1d5f91);
+--pink:#ef5f9c;
+--pinkSoft:light-dark(#f9c9dc,#5a2a44);
+--cream:#fff6f0;
+--card:light-dark(#ffffff,#1b3150);
+--line:light-dark(#f2cdd8,#2d4a6e);
+--lilBg:light-dark(#fdf1f3,#1b3150);
+--note:light-dark(#fff6dc,#3b3526)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spin{animation:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Nunito,system-ui,sans-serif;overflow-x:clip}
+body.confort{font-size:19.5px;line-height:1.85;letter-spacing:.02em;word-spacing:.08em}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+.big{font-family:"Titan One",Nunito,sans-serif;text-transform:lowercase;line-height:.95;letter-spacing:-.01em}
+h2.big{font-size:clamp(48px,10vw,120px);color:var(--blue)}
+h3{font-family:"Gochi Hand",cursive;font-size:26px;line-height:1.15;color:var(--blue);text-transform:uppercase;letter-spacing:.02em}
+.hand{font-family:"Gochi Hand",cursive}
+p{margin:0 0 .9em}
+a{color:inherit}
+svg{max-width:100%}
+.wrap{max-width:1180px;margin:0 auto;position:relative}
+.band{padding-block:clamp(44px,7vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.blue{background:var(--band);color:var(--cream)}
+.blue h2.big{color:var(--cream)}
+.blue h3{color:var(--cream)}
+.star{position:absolute;pointer-events:none;color:var(--pink)}
+/* navigation */
+header.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:2px solid var(--line)}
+.nav{display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px);max-width:1240px;margin:0 auto}
+.brand{flex:none;font:400 20px "Titan One",sans-serif;color:var(--blue);text-decoration:none;white-space:nowrap;margin-right:auto;text-transform:lowercase}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;text-decoration:none;font:400 20px "Gochi Hand",cursive;padding:8px 12px;border-radius:999px;color:var(--ink)}
+.links a:hover,.links a:focus-visible{background:var(--pinkSoft)}
+.tog{flex:none;font:400 19px "Gochi Hand",cursive;border:2px solid var(--pink);color:var(--pink);background:transparent;border-radius:999px;padding:6px 14px;min-height:44px;cursor:pointer}
+.tog[aria-pressed=true]{background:var(--pink);color:#fff}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+@media(max-width:760px){.nav{flex-wrap:wrap}.links{order:3;width:100%}}
+/* couverture */
+.hero{padding-top:clamp(48px,8vw,110px);padding-bottom:clamp(40px,6vw,80px)}
+.hero .wrap{text-align:center}
+.kicker{font-family:"Gochi Hand",cursive;font-size:clamp(24px,3vw,34px);color:var(--blue);display:inline-block;position:relative;margin-left:.3em}
+.kicker svg{position:absolute;left:-4%;bottom:-10px;width:108%;height:14px}
+/* logo "PORTFOLIO" : lettres à attraper, lancer, qui reviennent toutes seules */
+.logo{position:relative;display:inline-block;font:900 clamp(58px,14vw,190px)/.8 Unbounded,"Titan One",sans-serif;text-transform:uppercase;white-space:nowrap;text-align:left;margin:.45em 0 .75em}
+.logo .row{display:block}
+.logo .r1{padding-left:.22em}
+.pc{display:inline-block;position:relative;rotate:var(--r0,0deg);cursor:grab;user-select:none;-webkit-user-select:none;touch-action:none}
+.pc.grab{cursor:grabbing}
+.logo .L{margin:0 -.025em}
+.logo svg.O{width:.84em;height:.84em;vertical-align:-.02em;margin:0 .02em}
+.logo .deco{position:absolute;height:auto}
+.d-wave{width:.62em;left:-.05em;top:-.42em}
+.d-loops{width:.9em;left:48%;top:-.62em}
+.d-sp1{width:.28em;left:-.42em;top:.62em;color:#2bb3e0}
+.d-sp2{width:.26em;right:-.5em;top:.05em;color:#2bb3e0}
+.d-sp3{width:.22em;left:34%;bottom:-.42em;color:#2bb3e0}
+.d-badge{width:.62em;right:-.42em;top:.42em}
+.d-pill{width:1.55em;left:.05em;bottom:-.58em}
+.d-squig{width:1.35em;left:54%;bottom:-.5em}
+/* gros titres en lettres colorées, même style que le logo */
+:root{--k0:light-dark(#2563d0,#7fb8ff);--k1:#f76f0a;--k2:#ee4652;--k3:#f7a6d8;--k4:#35b6e0;--k5:light-dark(#0a9b52,#3fd085);--k6:#f0a830}
+.blue{--k0:#fff6f0;--k1:#ffd23f;--k2:#ffb3cf;--k3:#ff9a52;--k4:#fff6f0;--k5:#9ff0c0;--k6:#ffd23f}
+h2.big.lt{font:900 clamp(34px,8.5vw,96px)/.95 Unbounded,"Titan One",sans-serif;text-transform:uppercase;letter-spacing:0}
+.hello h2.big.lt{font-size:clamp(34px,5.6vw,80px)}
+footer h2.big.lt{font-size:clamp(34px,6.5vw,80px)!important}
+.lt .w{display:inline-block;white-space:nowrap;margin-right:.28em}
+.lt .w:last-child{margin-right:0}
+.lt .pc{margin:0 -.02em}
+.k0{color:var(--k0)}.k1{color:var(--k1)}.k2{color:var(--k2)}.k3{color:var(--k3)}.k4{color:var(--k4)}.k5{color:var(--k5)}.k6{color:var(--k6)}
+@media(pointer:coarse){.lt .pc{touch-action:pan-y}}
+.hint{font:400 22px "Gochi Hand",cursive;color:var(--soft);margin:0}
+.who{font:400 26px "Gochi Hand",cursive;color:var(--blue);margin:4px 0 0}
+.ball{display:inline-block;width:.74em;height:.74em;vertical-align:-.02em;margin:0 .01em}
+.spin{animation:roll 9s linear infinite;transform-origin:50% 50%}
+@keyframes roll{to{transform:rotate(360deg)}}
+.pill{display:inline-block;font-family:"Gochi Hand",cursive;font-size:clamp(24px,3.2vw,36px);color:#fff;background:var(--pink);border-radius:999px;padding:4px 28px;transform:rotate(-5deg);box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--pink)}
+.under{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:14px 28px;margin-top:-6px}
+.promo{font-family:"Gochi Hand",cursive;font-size:26px;color:var(--soft)}
+.toc{display:flex;flex-wrap:wrap;gap:10px;margin-top:clamp(32px,5vw,56px)}
+.toc a{text-decoration:none;font:400 20px "Gochi Hand",cursive;border:2px solid var(--blue);color:var(--blue);border-radius:999px;padding:6px 16px;min-height:44px;display:inline-flex;align-items:center}
+.toc a:hover{background:var(--blue);color:var(--cream)}
+.s1{width:clamp(56px,8vw,96px);right:2%;top:-12%}
+.s2{width:26px;right:-1%;top:6%}
+.s3{width:clamp(40px,5vw,60px);left:48%;top:-2%}
+/* bonjour */
+.hello>div{position:relative}
+.hello{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.hello h2.big{font-size:clamp(56px,9vw,116px);line-height:.92}
+.s4{width:clamp(56px,6vw,90px);right:0;top:-80px;transform:rotate(-12deg)}
+.goal{margin-top:36px;background:var(--cream);color:#12395c;border-radius:18px;padding:18px 22px;transform:rotate(-1.5deg)}
+.goal b{font:400 24px "Gochi Hand",cursive;color:var(--pink);display:block}
+.pols{position:relative;height:clamp(230px,28vw,320px);margin-bottom:26px}
+.pol{position:absolute;background:#fff;padding:10px 10px 34px;box-shadow:0 10px 24px rgba(0,0,0,.18)}
+.pol svg{display:block;width:100%;height:100%}
+.pol img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%;background:#fff}
+.pol span{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:400 18px "Gochi Hand",cursive;color:#12395c}
+.p1{left:0;top:16%;width:42%;height:72%;transform:rotate(-5deg)}
+.p2{right:0;top:0;width:58%;height:96%;transform:rotate(3deg)}
+.tape{position:absolute;width:70px;height:24px;background:rgba(239,95,156,.75);top:-10px;left:50%;margin-left:-35px;transform:rotate(-8deg)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tiles span{border:2px solid var(--cream);border-radius:999px;padding:2px 14px;font:400 19px "Gochi Hand",cursive}
+@media(max-width:760px){.hello{grid-template-columns:1fr}.s4{left:auto;right:4%;top:40px}}
+/* scolarité */
+.titleRow{position:relative;display:flex;justify-content:flex-end}
+.s5{width:clamp(110px,18vw,220px);left:-1%;top:-30%;transform:rotate(-10deg)}
+.strip{display:block;width:100%;height:clamp(120px,16vw,190px);border-radius:22px;margin-top:-10px;background:var(--pinkSoft)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,40px);margin-top:36px;text-align:center}
+.cols .yr{font:400 22px "Gochi Hand",cursive;color:var(--pink)}
+.cols .where{font-weight:800;margin:2px 0 8px}
+.cols p{font-size:16px}
+@media(max-width:800px){.cols{grid-template-columns:1fr}}
+/* expériences */
+.jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:40px}
+.job{background:var(--cream);color:#12395c;border-radius:20px;padding:26px 24px;position:relative}
+.job:nth-child(2){transform:rotate(1deg)}.job:nth-child(1){transform:rotate(-1deg)}
+.job h3{color:#2b86c5}
+.job .at{font:400 21px "Gochi Hand",cursive;color:var(--pink);margin:0 0 10px}
+.job .n{position:absolute;top:-18px;right:18px;width:46px;height:46px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font:400 22px "Titan One",sans-serif}
+@media(max-width:900px){.jobs{grid-template-columns:1fr}.job{transform:none!important}}
+/* regard */
+.cmp{margin-top:36px;display:grid;gap:18px}
+.cmpHead{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1.6fr) minmax(0,1fr);gap:18px;font:400 24px "Gochi Hand",cursive}
+.cmpHead span:nth-child(2){color:var(--blue)}.cmpHead span:nth-child(3){color:var(--pink)}
+.row{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1.6fr) minmax(0,1fr);gap:18px}
+.row .q{font:400 22px/1.2 "Gochi Hand",cursive;color:var(--blue);padding-top:16px}
+.row .a{background:var(--card);border-radius:20px;padding:18px 20px}
+.row .b{border-radius:20px;padding:18px 20px;border:2.5px dashed var(--pink);color:var(--soft);font-style:italic;display:flex;align-items:center}
+@media(max-width:860px){.row{grid-template-columns:1fr}.cmpHead{display:none}.row .a::before{content:"À l'entrée";display:block;font:400 20px "Gochi Hand",cursive;color:var(--blue)}.row .b{display:block}.row .b::before{content:"À l'issue";display:block;font:400 20px "Gochi Hand",cursive;font-style:normal;color:var(--pink)}}
+/* classeur des stages */
+.cab .lead{max-width:62ch;color:var(--soft);margin-top:14px}
+.drawer{margin-top:48px}
+.fold{position:relative;margin-top:-46px}
+.fold:first-child{margin-top:0}
+.tabrow{padding-left:0}
+.fold[data-o="1"] .tabrow{padding-left:31%}
+.fold[data-o="2"] .tabrow{padding-left:62%}
+.tab{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:min(250px,100%);max-width:100%;height:48px;padding:10px 30px 8px;white-space:nowrap;border:0;background:none;color:var(--t);font:400 22px/1.1 "Gochi Hand",cursive;cursor:pointer}
+.tab::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--c);border-radius:16px 16px 0 0;transform:perspective(46px) rotateX(5deg);transform-origin:bottom}
+.tab:hover::before{filter:brightness(1.05)}
+.tab:focus-visible{outline:none}
+.tab:focus-visible::before{outline:3px solid var(--ink);outline-offset:2px}
+.tab small{font:400 15px "Titan One",sans-serif;text-transform:lowercase;opacity:.9}
+.leaf{background:var(--c);color:var(--t);min-height:64px;border-radius:0 8px 0 0;box-shadow:0 -4px 10px rgba(18,57,92,.10)}
+.inner{padding:clamp(18px,3vw,34px) clamp(18px,3vw,34px) calc(clamp(18px,3vw,34px) + 46px)}
+.inner[hidden]{display:none}
+.meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 24px;font:400 20px "Gochi Hand",cursive;margin-bottom:16px}
+.meta span:last-child{white-space:nowrap}
+.sheet{background:var(--card);color:var(--ink);border-radius:16px;padding:clamp(16px,2.6vw,28px)}
+@media(max-width:700px){.fold[data-o="1"] .tabrow{padding-left:12%}.fold[data-o="2"] .tabrow{padding-left:24%}.tab{white-space:normal;height:auto;min-height:48px;min-width:0;font-size:19px;padding:9px 22px 7px}}
+.tbox{overflow-x:auto;border-radius:12px;border:2px solid var(--line)}
+table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.5}
+th{background:#2b86c5;color:#fff;text-align:left;font:400 19px "Gochi Hand",cursive;padding:12px 14px;vertical-align:bottom}
+td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even) td{background:var(--lilBg)}
+td:first-child{font-weight:800;color:var(--blue);min-width:9em}
+td:nth-child(2){text-align:right;font-weight:800;white-space:nowrap}
+@media(min-width:601px){table{min-width:860px}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:12px 14px;border-top:1px solid var(--line)}.stack td{display:block;border:0;padding:4px 0;text-align:left!important;background:none!important;min-width:0!important}.stack td::before{content:attr(data-l);display:block;font:400 17px "Gochi Hand",cursive;color:var(--pink)}}
+.note{background:var(--note);color:var(--ink);border-radius:6px 6px 26px 6px;padding:32px 26px 24px;position:relative;max-width:780px;transform:rotate(-.6deg);box-shadow:0 8px 18px rgba(18,57,92,.12)}
+.note::before{content:"";position:absolute;top:-12px;left:50%;width:110px;height:26px;margin-left:-55px;background:rgba(239,95,156,.7);transform:rotate(2deg)}
+.note h3{font-size:30px;text-transform:none;margin-bottom:10px}
+.note p{font-size:16px}
+.gem h3{color:var(--pink);text-transform:none;font-size:30px;margin-bottom:10px}
+.gem h4{font:400 22px "Gochi Hand",cursive;margin:18px 0 4px;color:var(--blue)}
+.learn{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:12px}
+.learn li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px}
+.learn li i{width:38px;height:38px;border-radius:50%;background:var(--pink);color:#fff;display:grid;place-items:center;font:400 17px "Titan One",sans-serif;font-style:normal}
+.keep{margin-top:20px;background:var(--pinkSoft);border-radius:18px;padding:18px 20px}
+.keep b{font:400 22px "Gochi Hand",cursive;color:var(--blue)}
+.words{font:400 22px "Gochi Hand",cursive;color:var(--pink);margin-top:8px}
+.todo{border:2.5px dashed var(--pink);border-radius:18px;padding:18px;color:var(--soft);font-style:italic;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:12px}
+.step{background:var(--lilBg);border-radius:18px;padding:16px}
+.step b{color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{background:var(--card);border-radius:999px;padding:3px 12px;font-size:14px;font-weight:700;border:2px solid var(--line)}
+@media(max-width:600px){.steps{grid-template-columns:1fr}}
+.planfig{display:block;width:100%;height:auto;margin:12px 0 4px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:end}
+footer p{margin:0;font:400 22px "Gochi Hand",cursive}
+/* effet parallaxe à la souris : chaque élément glisse selon sa profondeur --d (translate s'ajoute aux rotations existantes) */
+.px{translate:calc(var(--mx,0) * var(--d,10) * 1px) calc(var(--my,0) * var(--d,10) * 1px);will-change:translate}
+.s1{--d:34}.s2{--d:-26}.s3{--d:22}.s4{--d:-30}.s5{--d:26}
+.p1{--d:-14}.p2{--d:12}
+.job{--d:6}.job:nth-child(2){--d:-6}
+.goal{--d:-8}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="st" viewBox="0 0 100 100"><path d="M50 6 C53 30 56 36 60 38 C70 40 84 38 95 40 C84 48 72 54 68 60 C70 72 76 84 80 94 C68 86 58 78 50 74 C42 80 30 88 20 95 C25 84 30 72 32 60 C24 54 14 48 5 41 C18 38 30 40 40 38 C44 34 47 22 50 6Z" fill="currentColor"/><path d="M50 14 C52 30 55 38 62 41 M22 86 C30 74 36 66 38 58" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round"/></symbol>
+<symbol id="sp" viewBox="0 0 40 40"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z" fill="currentColor"/></symbol>
+</svg>
+<header class="top"><nav class="nav" aria-label="Sommaire">
+<a class="brand" href="#haut">daphné sillé</a>
+<div class="links">
+<a href="#profil">Profil</a><a href="#scolarite">Scolarité</a><a href="#experiences">Expériences</a><a href="#posture">Mon regard</a><a href="#stage-1">Stage 1</a><a href="#stage-2">Stage 2</a><a href="#stage-3">Stage 3</a>
+</div>
+<button class="tog" id="confort" aria-pressed="false">Lecture confort</button>
+</nav></header>
+
+<section class="band hero" id="haut">
+<div class="wrap">
+<h1 class="logo" id="logo" aria-label="Portfolio de Daphné Sillé, éducatrice spécialisée">
+<span class="row r1" aria-hidden="true"><span class="pc L" style="--r0:-5deg;color:#2563d0">P</span><svg class="pc O" style="--r0:8deg" viewBox="0 0 100 100"><mask id="mf"><rect width="100" height="100" fill="#fff"/><circle cx="50" cy="50" r="11"/></mask><g fill="#f76f0a" mask="url(#mf)"><circle cx="50" cy="50" r="33"/><circle cx="81" cy="50" r="19"/><circle cx="71.9" cy="71.9" r="19"/><circle cx="50" cy="81" r="19"/><circle cx="28.1" cy="71.9" r="19"/><circle cx="19" cy="50" r="19"/><circle cx="28.1" cy="28.1" r="19"/><circle cx="50" cy="19" r="19"/><circle cx="71.9" cy="28.1" r="19"/></g></svg><span class="pc L" style="--r0:4deg;color:#2563d0">R</span><span class="pc L" style="--r0:-3deg;color:#f7a6d8">T</span></span>
+<span class="row r2" aria-hidden="true"><span class="pc L" style="--r0:-7deg;color:#ee4652">F</span><span class="pc L" style="--r0:3deg;color:#2563d0">O</span><span class="pc L" style="--r0:-4deg;color:#35b6e0">L</span><span class="pc L" style="--r0:2deg;color:#2563d0">I</span><svg class="pc O" style="--r0:0deg" viewBox="0 0 100 100"><mask id="mb"><rect width="100" height="100" fill="#fff"/><polygon data-burst="16,21,16"/></mask><polygon data-burst="26,49,42" fill="#0a9b52" mask="url(#mb)"/></svg></span>
+<svg class="pc deco d-wave" style="--r0:-10deg" viewBox="0 0 100 100" aria-hidden="true"><clipPath id="cw"><circle cx="50" cy="50" r="48"/></clipPath><g clip-path="url(#cw)" data-waves fill="none" stroke="#e8562a" stroke-width="6" stroke-linecap="round"></g></svg>
+<svg class="pc deco d-loops" viewBox="0 0 110 80" aria-hidden="true"><g fill="none" stroke="#f5c518" stroke-width="3.5"><ellipse cx="18" cy="40" rx="14" ry="36"/><ellipse cx="36" cy="40" rx="14" ry="36"/><ellipse cx="54" cy="40" rx="14" ry="36"/><ellipse cx="72" cy="40" rx="14" ry="36"/><ellipse cx="90" cy="40" rx="14" ry="36"/></g></svg>
+<svg class="pc deco d-sp1" viewBox="0 0 40 40" aria-hidden="true"><use href="#sp"/></svg>
+<svg class="pc deco d-sp2" viewBox="0 0 40 40" aria-hidden="true"><use href="#sp"/></svg>
+<svg class="pc deco d-sp3" viewBox="0 0 40 40" aria-hidden="true"><use href="#sp"/></svg>
+<svg class="pc deco d-badge" style="--r0:16deg" viewBox="0 0 80 100" aria-hidden="true"><path d="M0 100V40A40 40 0 0 1 80 40V100Z" fill="#f0a830"/><g font-family="Unbounded,'Titan One',sans-serif" font-weight="900" font-size="25" fill="#fff6f0" text-anchor="middle"><text x="40" y="56">24</text><text x="40" y="84">27</text></g></svg>
+<svg class="pc deco d-pill" style="--r0:-9deg" viewBox="0 0 200 90" aria-hidden="true"><ellipse cx="100" cy="45" rx="98" ry="43" fill="#0a9b52"/><g font-family="Unbounded,'Titan One',sans-serif" font-weight="900" font-size="17" fill="#f5d02a" text-anchor="middle"><text x="100" y="41" textLength="118" lengthAdjust="spacingAndGlyphs">ÉDUCATRICE</text><text x="100" y="63" textLength="132" lengthAdjust="spacingAndGlyphs">SPÉCIALISÉE</text></g></svg>
+<svg class="pc deco d-squig" viewBox="0 0 175 46" aria-hidden="true"><path d="M4 36H16C16 4 52 4 52 26C52 44 64 44 64 26C64 4 100 4 100 26C100 44 112 44 112 26C112 4 148 4 148 36H170" fill="none" stroke="#f5c518" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+</h1>
+<p class="who">daphné sillé · promo 2024 – 2027</p>
+<p class="hint">psst… attrape les lettres et lance-les !</p>
+<nav class="toc" aria-label="Chapitres">
+<a href="#profil">Profil</a><a href="#scolarite">Scolarité</a><a href="#experiences">Expérience professionnelle</a><a href="#posture">Profil à l'entrée et à l'issue</a><a href="#stage-1">Stage 1 · Corvisettes</a><a href="#stage-2">Stage 2 · SAMSAH Hovia</a><a href="#stage-3">Stage 3 · IMPro Hovia</a>
+</nav>
+</div>
+</section>
+
+<section class="band blue" id="profil">
+<div class="wrap hello">
+<div>
+<h2 class="big">coucou, moi c'est daphné</h2>
+<svg class="star s4" aria-hidden="true"><use href="#st"/></svg>
+<div class="goal"><b>Mon objectif</b>Travailler avec les enfants en protection de l'enfance : les accompagner, les aider à se reconstruire et leur offrir un cadre stable pour se projeter vers un avenir plus serein.</div>
+</div>
+<div>
+<div class="pols">
+<div class="pol p1" aria-hidden="true"><i class="tape"></i>
+<svg viewBox="0 0 100 110" preserveAspectRatio="xMidYMid slice"><rect width="100" height="110" fill="#fbe9ea"/>
+<rect x="12" y="62" width="34" height="34" rx="5" fill="#2b86c5"/><rect x="52" y="62" width="34" height="34" rx="5" fill="#ef5f9c"/><rect x="32" y="24" width="34" height="34" rx="5" fill="#ffd166" transform="rotate(-8 49 41)"/>
+<path d="M22 72 h12 v16 h-12 M66 88 l7 -16 l7 16" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M49 32 l3 7 l7 1 l-5 5 l2 7 l-7 -4 l-6 4 l1 -7 l-5 -5 l7 -1Z" fill="#fff"/></svg>
+<span>jouer & apprendre</span></div>
+<div class="pol p2"><i class="tape"></i><img src="daphne.webp" alt="Portrait de Daphné, souriante, en chemise vichy bleue"><span>c'est moi !</span></div>
+</div>
+<p>Moi c'est Daphné, 22 ans, une tête dans les bouquins de psycho, les pieds sur le terrain, et le cœur bien accroché. J'ai avec une licence de psychologie commencé par explorer les méandres du cerveau humain (un sacré labyrinthe), avant de réaliser que ce qui me faisait vraiment vibrer, c'était d'être là, avec les gens, dans le concret, le vrai.</p>
+<p>Aujourd'hui, je me forme pour devenir éducatrice spécialisée, un métier où chaque journée est différente, intense, parfois épuisante… mais toujours pleine de sens.</p>
+<p>Le week-end, je bosse dans un EHPAD : une expérience ultra riche, parfois un peu sportive (surtout quand il faut retrouver un dentier égaré), mais toujours pleine d'humanité. Et entre deux emplois du temps bien remplis, pour garder le rythme, je cours et je nage dès que je peux. Pas pour fuir la réalité, juste pour garder la forme… et mes idées claires.</p>
+<p>Pas de recette miracle ici, juste une volonté d'avancer avec sincérité, humour et engagement. Ce portfolio, c'est un bout de mon univers, bienvenue.</p>
+<div class="tiles"><span>patiente</span><span>à l'écoute</span><span>compréhensive</span><span>sensible</span><span>course & natation</span></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="scolarite">
+<div class="wrap">
+<div class="titleRow"><svg class="star s5" aria-hidden="true"><use href="#st"/></svg><h2 class="big">scolarité</h2></div>
+<svg class="strip" viewBox="0 0 1000 180" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+<rect width="1000" height="180" fill="#f9c9dc"/>
+<g transform="translate(90 40)"><rect x="0" y="70" width="240" height="34" rx="4" fill="#2b86c5"/><rect x="16" y="38" width="210" height="32" rx="4" fill="#fff6f0"/><rect x="6" y="6" width="226" height="32" rx="4" fill="#ef5f9c"/><path d="M30 22 h80 M40 54 h70 M24 88 h90" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/></g>
+<g transform="translate(420 30) rotate(8)"><rect width="230" height="140" rx="8" fill="#fff"/><path d="M24 34 h180 M24 60 h150 M24 86 h170 M24 112 h120" stroke="#cfe7f7" stroke-width="6" stroke-linecap="round"/><path d="M24 34 h60" stroke="#2b86c5" stroke-width="6" stroke-linecap="round"/></g>
+<g transform="translate(700 120) rotate(-20)"><rect width="200" height="18" rx="9" fill="#2b86c5"/><path d="M200 0 L230 9 L200 18Z" fill="#f1c7a5"/><path d="M222 6 L230 9 L222 12Z" fill="#12395c"/></g>
+<g transform="translate(730 60) rotate(10)"><rect width="150" height="16" rx="8" fill="#ef5f9c"/><path d="M150 0 L176 8 L150 16Z" fill="#f1c7a5"/></g>
+<use href="#sp" x="920" y="30" width="40" height="40" color="#fff"/>
+</svg>
+<div class="cols">
+<div><div class="yr">2017 – 2020</div><h3>Baccalauréat général littéraire</h3><div class="where">Option anglais · Lycée Marcellin Berthelot</div></div>
+<div><div class="yr">2020 – 2024</div><h3>Licence de psychologie</h3><div class="where">Université Rennes 2</div><p>Compréhension des comportements, des émotions et des mécanismes cognitifs, tout en introduisant progressivement à la recherche et à la méthodologie scientifique.</p></div>
+<div><div class="yr">2024 – 2027</div><h3>DE éducatrice spécialisée</h3><div class="where">Formation en cours</div><p>Intervenir auprès de publics en difficulté ou en situation de handicap, en s'appuyant sur une approche à la fois relationnelle, éducative et institutionnelle.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band blue" id="experiences">
+<div class="wrap">
+<h2 class="big">expériences</h2>
+<div class="jobs">
+<article class="job"><span class="n">1</span><h3>Garde d'enfants</h3><div class="at">baby-sitting</div>
+<p>Conteuse d'histoires improvisées, cuisinière de pâtes en forme d'animaux, arbitre de disputes sur qui a touché la télécommande, et ninja de l'endormissement discret. Ce job m'a appris la patience, l'écoute, et l'art de garder son sérieux quand un enfant te demande si les dinosaures avaient des slips. Au final, c'est bien plus qu'un simple service de garde : c'est un vrai terrain d'observation et de lien humain à hauteur d'enfant.</p></article>
+<article class="job"><span class="n">2</span><h3>Employée polyvalente</h3><div class="at">Carrefour Market</div>
+<p>Jongler entre les rayons, la caisse et les demandes improbables des clients (« Vous auriez du lait sans lactose mais avec le goût du vrai lait ? »).</p>
+<p>Une expérience qui m'a appris la réactivité, le sourire en toutes circonstances, et l'art de garder son calme, même un 31 décembre à 18h.</p></article>
+<article class="job"><span class="n">3</span><h3>Faisant fonction d'aide-soignante</h3><div class="at">EHPAD L'Hespérie</div>
+<p>C'est le genre de job qui t'apprend vite à être partout à la fois, à repérer un regard fatigué avant même qu'on te dise un mot, et à garder ton calme quand trois sonnettes s'allument en même temps. Entre les soins et les petites confidences du matin, j'ai appris à accompagner avec respect, humour et douceur. Et surtout, à réaliser que parfois, juste être là, c'est déjà beaucoup.</p></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="posture">
+<div class="wrap">
+<h2 class="big">mon regard</h2>
+<p class="hand" style="font-size:24px;color:var(--soft);margin-top:12px">à l'entrée et à l'issue de la formation : la colonne rose se remplira à la fin, pour comparer.</p>
+<div class="cmp">
+<div class="cmpHead"><span></span><span>À l'entrée de la formation</span><span>À l'issue de la formation</span></div>
+<div id="cmp" style="display:grid;gap:18px"></div>
+</div>
+</div>
+</section>
+
+<section class="band cab" id="stages" aria-labelledby="t-stages" style="background:var(--lilBg)">
+<div class="wrap">
+<h2 class="big" id="t-stages">mes stages</h2>
+<p class="lead">Chaque stage a son dossier : le tableau de suivi semaine par semaine, le retour du tuteur ou de la tutrice et ma pépite de stage. Cliquez sur un onglet pour l'ouvrir.</p>
+<div class="drawer" id="drawer"></div>
+</div>
+</section>
+
+<footer class="band blue">
+<div class="wrap">
+<h2 class="big" style="font-size:clamp(44px,7vw,84px)">merci !</h2>
+<div><p>Daphné Sillé · étudiante éducatrice spécialisée · promo 2024 – 2027</p><p style="color:#f9c9dc">Observer · Co-construire · Adapter · Accompagner</p></div>
+</div>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const cmp=[
+["Brève présentation de moi (valeurs, qualités, défauts…)",["J'ai 22 ans et après avoir fait une licence de psycho, j'ai décidé de me lancer dans le DE d'éducateur spécialisé. Actuellement, je bosse en EHPAD, ce qui me permet d'acquérir pas mal d'expérience sur le terrain. Je suis quelqu'un de très patiente, toujours à l'écoute et compréhensive, ce qui m'aide beaucoup dans mon travail.","Par contre, je suis aussi très sensible, et parfois, ça peut être un peu compliqué à gérer… Mais j'apprends à en faire une force."]],
+["Ma vision du métier (futur idéal, projet professionnel, aspirations…)",["Mon objectif, c'est de travailler avec les enfants en protection de l'enfance. Je veux les accompagner, les aider à se reconstruire après des parcours souvent difficiles, et leur offrir un cadre stable pour qu'ils puissent se projeter vers un avenir plus serein. Leur donner des repères, de l'écoute et du soutien, c'est essentiel pour qu'ils puissent grandir avec confiance et se sentir en sécurité."]],
+["Mes motivations / objectifs pour entrer dans cette formation",["Si j'ai choisi de me lancer dans la formation d'éducateur spécialisé, c'est avant tout parce que j'ai envie d'être sur le terrain, au plus près de ceux qui en ont besoin. Après ma licence de psychologie, j'ai ressenti le besoin d'agir concrètement, d'accompagner des enfants en difficulté et de leur offrir un cadre sécurisant. Ce métier me correspond, car il allie relation humaine, écoute et engagement."]],
+["Mon rôle, mon implication en tant qu'étudiante / stagiaire",["En tant qu'étudiante et stagiaire, j'essaie de m'impliquer au maximum dans chaque expérience pour apprendre et me perfectionner. J'observe, j'écoute, je pose des questions pour mieux comprendre les situations et affiner ma posture professionnelle. J'essaie d'apporter ma sensibilité et mon empathie tout en développant le recul nécessaire pour accompagner au mieux les personnes. Mon but, c'est d'expérimenter sur le terrain, d'adapter ma posture et de gagner en confiance pour devenir une éducatrice spécialisée bienveillante et efficace."]]
+];
+document.getElementById('cmp').innerHTML=cmp.map(([q,ps])=>`<div class="row"><div class="q">${esc(q)}</div><div class="a">${ps.map(p=>`<p>${esc(p)}</p>`).join('')}</div><div class="b">À rédiger en fin de formation.</div></div>`).join('');
+
+const H1=["Semaine","Heures effectuées","Missions réalisées","Compétences mobilisées","Défis rencontrés","Solutions ou appuis identifiés"];
+const H2=["Semaine","Heures","Missions réalisées","Compétences mobilisées","Défis rencontrés","Solutions / appuis"];
+
+const stages=[
+{n:1,id:"stage-1",place:"Foyer de vie Les Corvisettes, Plumelec",org:"Adapei Morbihan",head:H1,rows:[
+["1 du 05/11/2024 au 08/11/2024","28","Découverte du foyer, observation du fonctionnement quotidien (repas, ateliers, temps de vie collective).","Observation, écoute, adaptation au rythme des usagers.","Comprendre l’organisation de la structure et les rôles de chaque professionnel.","Poser des questions, prendre des notes, m’appuyer sur mon tuteur et l’équipe."],
+["2 du 12/11/2024 au 17/11/2024","42","Participation aux temps de vie quotidienne (repas, activités), accompagnements en binôme.","Communication adaptée, observation des postures éducatives.","Oser interagir davantage avec les usagers, dépasser ma réserve.","Observer mon référent, prendre progressivement la parole, tester de petites initiatives encadrées."],
+["3 du 19/11/2024 au 22/11/2024 + 25/11/2024","36","Co-animation d’ateliers simples (jeux, lecture, aide au repas), observation des réunions d’équipe.","Organisation, animation, observation des besoins spécifiques.","Gérer la dynamique de groupe et maintenir l’attention des usagers.","Demander des retours après les ateliers, ajuster ma posture avec l’aide du référent."],
+["4 du 02/12/2024 au 08/12/2024","42","Participation régulière aux activités collectives (cuisine, sorties), soutien lors de temps de soins et d’accompagnement.","Travail en équipe, posture éducative en soutien, observation fine.","Trouver la juste distance relationnelle avec les usagers.","Me référer aux conseils de l’équipe, analyser mes réactions avec mon tuteur."],
+["5 du 10/12/2024 au 13/12/2024","28","Accompagnement de quelques usagers de façon plus autonome (repas, sorties, activités).","Prise d’initiative, adaptation, responsabilité","Crainte de ne pas répondre correctement aux besoins spécifiques.","Utiliser les transmissions, échanger avec l’équipe, vérifier mes choix auprès du référent."],
+["6 du 16/12/2024 au 20/12/2024","35","Co-animation d’un atelier cuisine collectif, accompagnements en binôme et temps de vie quotidienne.","Gestion de groupe, observation, coordination.","Difficultés à gérer l’hétérogénéité des participants et maintenir la participation.","Débriefing avec mon référent, prise de notes sur ce qui a fonctionné, ajustement pour la suite."],
+["7 du 13/01/2025 au 17/01/2025","35","Participation à la rédaction des transmissions, accompagnement lors d’une sortie extérieure, ateliers collectifs.","Rigueur dans l’écrit, analyse, posture éducative.","Crainte de mal retranscrire les propos ou comportements des usagers.","Faire relire mes écrits, m’appuyer sur les transmissions types, demander des retours de l’équipe."],
+["8 du 20/01/2025 au 24/01/2025","35","Accompagnements finaux, bilan personnel du stage, restitution à l’équipe.","Réflexivité, autonomie progressive, posture professionnelle consolidée.","Gestion de la fin de stage et séparation avec les usagers.","Partager mes ressentis avec le référent, préparer un bilan écrit et oral."]],
+tutor:"Le retour de ma tutrice de stage",
+quote:["“ Daphné a su prendre place au sein de l'équipe pluridisciplinaire du Foyer de Vie et prendre contact avec les résidents de notre structure.","Elle a pris part aux missions de coordination en général de l'éducatrice spécialisée en poste.","Elle est aussi intervenue auprès des résidents dans le cadre de leur prise en charge au quotidien, et de la mise en place d'outils d'accompagnement personnalisé.","Daphné a aussi assuré pleinement des actions prédéfinies (Pré diagnostic d'efficience d'outils pour les équipes, création d'affichage organisationnel, par exemple).","Très bon stage. ”"],
+gem:{title:"La création d’un planning personnalisé",fig:"plan",
+intro:[["De l’idée à la mise en place","À partir d’un besoin repéré chez S., j’ai proposé la création d’un planning personnalisé afin de lui apporter davantage de repères dans son quotidien. Je l’ai construit avec elle en prenant en compte ses habitudes, ses activités et ses besoins."],["","Pour les pictogrammes, je ne les ai pas simplement choisis pour elle. Je lui présentais différentes images et je lui demandais ce qu’elles représentaient pour elle. Si elle identifiait correctement l’activité, nous gardions le pictogramme. Dans le cas contraire, nous en cherchions un autre ensemble jusqu’à trouver une image qui avait du sens pour elle."],["","J’ai ensuite testé les pictogrammes avec elle afin de vérifier leur compréhension et leur lisibilité. Certains ont dû être adaptés, notamment en les agrandissant. J’ai également présenté l’avancée du planning à l’équipe afin de recueillir leurs observations et de finaliser l’outil avant sa mise en place dans son quotidien."]],
+pts:[["Construire avec la personne","j’ai compris l’importance d’impliquer S. dans la création de son planning afin qu’elle puisse réellement participer aux choix et que l’outil corresponde à ses habitudes, ses besoins et ses capacités."],["Observer et adapter","cette expérience m’a appris à ne pas rester sur une première idée. En testant les pictogrammes avec S. et en observant ses réactions, j’ai pu identifier ses difficultés et modifier l’outil pour qu’il soit davantage adapté à elle."],["Développer mon autonomie","j’ai pu prendre des initiatives et mener un projet éducatif de manière autonome, de l’identification du besoin jusqu’à la création, aux ajustements et à la mise en place concrète du planning dans son quotidien."],["Faire évoluer ma posture professionnelle","cette expérience m’a permis de comprendre que l’accompagnement ne consiste pas seulement à proposer une solution, mais à faire avec la personne, en prenant en compte sa parole, ses choix et son rythme. Elle m’a également permis de prendre davantage confiance en ma capacité à concevoir et adapter un outil éducatif."]],
+keep:"Un outil éducatif prend du sens lorsqu’il est construit avec la personne. Cette expérience m’a permis de comprendre l’importance de partir de ses représentations, d’observer ses réactions et d’adapter ma proposition pour qu’elle lui corresponde réellement.",
+words:"Observer • Co-construire • Adapter • Accompagner"}},
+{n:2,id:"stage-2",place:"SAMSAH Hovia, Vannes",org:"Service d'accompagnement médico-social pour adultes handicapés",head:H2,rows:[
+["1 - 17/02 au 21/02/2025","35","Découverte et observation de la structure.","Écoute, observation, adaptation.","Trouver ma place et comprendre le rôle du SAMSAH.","Questions, notes et appui du tuteur."],
+["2 - 24/02 au 28/02/2025","35","Accompagnements avec mon référent et échanges avec les usagers.","Communication adaptée, observation des postures.","Prendre des initiatives et dépasser ma timidité.","Observer, puis prendre progressivement la parole."],
+["3 - 03/03 au 07/03/2025","35","Accompagnements, observation et réunions d’équipe.","Organisation, observation.","—","Conseils et analyse avec mon référent."],
+["4 - 24/03 au 28/03/2025","35","Accompagnements, observation et réunions d’équipe.","Observation, posture éducative, travail en équipe.","Trouver la juste distance relationnelle.","Retours et échanges avec mon référent."],
+["5 - 31/03 au 04/04/2025","35","Remplacement partiel : suivi autonome de 2 usagers.","Initiative, responsabilité, adaptation.","Manque de repères et peur de mal réagir.","Dossiers, transmissions et appui de l’équipe."],
+["6 - 14/04 au 18/04/2025","35","Accompagnements en binôme et co-gestion d’un atelier cuisine.","Gestion de groupe, observation, coordination.","Gérer 12 participants et maintenir la participation.","Débriefing et prise de notes avec le référent."],
+["7 - 22/04 au 25/04/2025","29,5","Notes professionnelles, projets personnalisés et accompagnements.","Rédaction, analyse, rigueur.","Bien retranscrire les besoins des usagers.","Relecture et retours du référent."],
+["8 - 28/04 au 30/04/2025","22,5","Accompagnements, bilan et restitution à l’équipe.","Réflexivité, autonomie, posture professionnelle.","Fin de stage et séparation avec les usagers.","Échanges avec le référent et préparation du bilan."],
+["9 - 05/05 au 06/05/2025","13","Bilan et réflexion sur ma pratique.","Analyse, synthèse, gestion de groupe.","Finaliser mon bilan et analyser ma pratique.","Débriefing et observation avec le référent."]],
+tutor:"Le retour de mes tuteurs de stage",
+quote:["“ Daphné a appréhendé de manière relative les missions de l'établissement et ce en se focalisant sur la dimension institutionnelle de l'établissement et non de l'association.","Mille est apparue concernée lors des entretiens effectués aux domiciles des personnes accompagnées ou lors de rendez-vous extérieurs.","Elle a su se questionner et émettre des propositions intéressantes lors de ces moments. Elle a pu prendre part également à des accompagnements en individuels, sans professionnels encadrants. Lors de ces interventions, Daphné a su se positionner, être active.","En effet, elle a su amorcer des actions et prendre des décisions pertinentes. Elle a pu mettre en place une activité de groupe et créer une grille d'évaluation en conséquence. Cette dernière fut très adaptée aux capacités des personnes accueillies.","Suite à ses interventions, Mlle a effectué les transmissions écrites et celles-ci furent appropriées.","Outre ces actions, elle est apparue discrète et à l'écoute lors des réunions ou activités de groupe.","Mlle a su solliciter aussi pour ses écrits de manière régulière.","Néanmoins, Mlle a besoin d'être plus rigoureuse dans son organisation et la prise de notes. Des oublis furent notamment constatés sur le sujet de certains entretiens ou activités.","Les prises de paroles en groupe sont également à travailler, ceci venant des observations de ces deux référents.","En conclusion, Daphné a effectué un stage plutôt satisfaisant et a démontré une bonne implication.”"],
+gem:{title:"La découverte d’un outil d’évaluation des besoins",fig:"eladeb",
+intro:[["Une nouvelle façon de recueillir la parole","Lors d’une visite à domicile, j’ai eu l’occasion de découvrir et d’utiliser l’outil ELADEB avec une jeune femme accompagnée. Cet outil permet de faire émerger, à partir de cartes et de différents domaines de la vie quotidienne, les difficultés rencontrées par la personne ainsi que les aides dont elle pourrait avoir besoin."],["","La personne est amenée à effectuer plusieurs tris selon ce qu’elle ressent : d’abord pour repérer les domaines qui lui posent problème, puis pour en évaluer l’importance. Dans un second temps, elle peut identifier les domaines pour lesquels elle souhaiterait une aide supplémentaire et préciser leur degré d’urgence. Le professionnel remplit ensuite une grille de cotation."],["","J’ai trouvé intéressant que l’outil serve de support aux échanges sans laisser le professionnel interpréter seul la situation. Les choix réalisés par la personne permettent d’engager la discussion autour de ce qu’elle vit réellement et de faire ressortir ses priorités."]],
+pts:[["Donner une place à la parole","j’ai découvert une manière différente d’aborder les difficultés d’une personne, en lui permettant de partir de ses propres ressentis et de sélectionner ce qui lui semble réellement important."],["Aller au-delà des réponses","j’ai compris que les choix effectués avec les cartes ne constituent pas seulement un résultat. Ils permettent surtout d’ouvrir la discussion et de mieux comprendre ce qui se trouve derrière une difficulté."],["Repérer les priorités","ELADEB m’a permis de voir comment un outil peut aider à distinguer les différentes difficultés et à faire ressortir les besoins d’aide que la personne considère comme prioritaires."],["Questionner ma pratique","cette expérience m’a amenée à réfléchir à la manière dont je peux utiliser des supports dans ma future pratique pour faciliter les échanges, notamment lorsque la personne peut avoir des difficultés à mettre directement des mots sur ce qu’elle vit."]],
+keep:"ELADEB m’a montré qu’un outil peut être bien plus qu’un moyen d’évaluer une situation. Utilisé comme support à l’échange, il peut permettre à la personne de faire émerger ses propres priorités et donner une autre dimension à l’accompagnement.",
+words:"Écouter · Faire émerger · Prioriser · Accompagner"}},
+{n:3,id:"stage-3",place:"IMPro Hovia, Saint-Avé",org:"Institut médico-professionnel",head:H1,rows:[
+["1 - 26/05/25 au 30/05/25","35","Découverte de l’IMPro, observation du public accueilli, compréhension du fonctionnement institutionnel et du projet d’établissement","Observation professionnelle, écoute active, adaptation au public, posture éducative","Comprendre le cadre institutionnel et le rôle de l’éducateur spécialisé en IMPro","Appui sur l’équipe éducative, temps d’échanges informels, prise de notes et lecture de documents institutionnels"],
+["2 - 02/06/25 au 06/06/25","35","Participation aux accompagnements éducatifs, activités collectives et temps du quotidien, premières interactions éducatives avec les jeunes","Communication adaptée, relation éducative, observation fine des besoins et capacités","Trouver la juste distance professionnelle, oser prendre la parole auprès des jeunes","Observation des pratiques des professionnels, guidance de mon référent, prises d’initiative progressives"],
+["3 - 10/06/25 au 13/06/25","35","Implication active dans les activités, accompagnements individualisés, participation à l’organisation des temps éducatifs","Organisation, travail en équipe pluridisciplinaire, adaptation des accompagnements","Ajuster ma posture selon les profils des jeunes, gérer certaines situations éducatives","Analyse des situations avec l’équipe, ajustement de ma posture professionnelle, retours réguliers"],
+["4 - 16/06/25 au 25/06/25","35","Autonomie croissante dans les accompagnements, participation aux réunions d’équipe, réflexion autour des projets personnalisés","Analyse de pratique, prise d’initiative, réflexion éthique et professionnelle","Verbaliser mes observations et analyses, gagner en assurance professionnelle","Temps d’analyse avec le tuteur de stage, échanges en réunion, auto-évaluation et écrits professionnels"]],
+tutor:"Le retour de ma tutrice de stage",
+quote:["“ Daphné a effectué son stage à l'Institut Médico-Professionnel (IMPro) HOVIA, un établissement spécialisé dans l'accompagnement de jeunes en situation de handicap.","Lors de son stage Daphné à pu effectuer deux semaines sur l'externat et deux semaines sur l'hébergement.","Daphné à tout de suite su faire preuve de motivation pour comprendre le cadre institutionnel, les enjeux pédagogiques, éducatifs et sociaux liés à son rôle, et a mis en lien ces éléments avec les missions principales de l'établissement.","Daphné a trouvé progressivement sa place auprès des jeunes. Elle a su créer des relations de confiance et s'investir dans l'accompagnement quotidien des jeunes, particulièrement lors des moments informels, tels que les repas, les temps de pause ou lors des soirées sur l'hébergement.","Malgré les contraintes liées aux agendas de chacun et les évènements organisés sur l'IMPRO,","Daphné a su faire preuve d'adaptation. Elle a su tirer parti des moments informels pour échanger et s'intégrer progressivement dans le travail d'équipe.","Le stage de Daphné au sein de l'IMPro a été une expérience concluante. Elle a su, s'intégrer à l'équipe et s'adapter aux spécificités du cadre institutionnel. “"],
+gem:{title:"La découverte du quotidien sur un collectif",todo:true}}
+];
+
+const num=s=>parseFloat(String(s).replace(',','.'))||0;
+const fmt=n=>String(n).replace('.',',');
+
+const plan=`<svg class="planfig" viewBox="0 0 520 130" role="img" aria-label="Schéma d'un planning en pictogrammes : une bande par moment de la journée">
+${["Matin","Midi","Après-midi","Soir"].map((t,i)=>{const x=10+i*128;const c=["#ffd27a","#f4a97f","#c99be8","#2f4f9e"][i];return `<g><rect x="${x}" y="8" width="118" height="114" rx="14" fill="var(--lilBg)" stroke="var(--line)" stroke-width="2"/><rect x="${x+10}" y="18" width="98" height="26" rx="8" fill="${c}"/><text x="${x+59}" y="36" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="14" fill="${i==3?'#fff':'#1d2340'}">${t}</text><rect x="${x+24}" y="54" width="70" height="58" rx="10" fill="var(--card)" stroke="${c}" stroke-width="3"/>${[`<circle cx="${x+59}" cy="83" r="14" fill="#ffd27a"/>`,`<path d="M${x+42} 90 h34 a17 12 0 0 1 -34 0Z" fill="#f4a97f"/><path d="M${x+50} 74 v10 M${x+68} 74 v10" stroke="#4a5170" stroke-width="3" stroke-linecap="round"/>`,`<circle cx="${x+59}" cy="76" r="7" fill="#8a5cc2"/><path d="M${x+47} 104 l12 -20 l12 20Z" fill="#8a5cc2"/>`,`<path d="M${x+66} 70 a14 14 0 1 0 6 22 a11 11 0 0 1 -6 -22Z" fill="#2f4f9e"/>`][i]}</g>`}).join('')}
+</svg><p style="font-size:14px;color:var(--soft)">Schéma illustratif du principe : un moment de la journée, un pictogramme choisi et validé avec S.</p>`;
+
+const eladeb=`<h4>Le déroulé d’ELADEB</h4><div class="steps">
+<div class="step"><b>Étape n°1 : tri des cartes en fonction du besoin d’aide et évaluation de l’importance du besoin</b><div class="chips"><span>Pas de problème</span><span>Problème</span></div><div class="chips"><span>Problème peu important</span><span>Problème important</span><span>Problème très important</span></div></div>
+<div class="step"><b>Étape n°2 : tri des cartes pour un besoin d’aide supplémentaire et évaluation de l’importance du besoin</b><div class="chips"><span>Pas besoin d’aide supplémentaire</span><span>Besoin d’aide supplémentaire</span></div><div class="chips"><span>Besoin d’aide non urgent</span><span>Besoin d’aide moyennement urgent</span><span>Besoin d’aide urgent</span></div></div>
+</div><p style="margin-top:12px;font-weight:700">⟶ Fiche de cotation à remplir par le professionnel</p>`;
+
+const gemHtml=g=>g.todo?`<div class="gem"><h3>Ma pépite de stage : ${esc(g.title)}</h3><div class="todo">Texte en cours de rédaction.</div></div>`:
+`<div class="gem"><h3>Ma pépite de stage : ${esc(g.title)}</h3>
+${g.intro.map(([h,p])=>(h?`<h4>${esc(h)}</h4>`:'')+`<p>${esc(p)}</p>`).join('')}
+${g.fig==='plan'?plan:eladeb}
+<h4>Ce que cette expérience m’a apporté</h4>
+<ol class="learn">${g.pts.map(([h,p],i)=>`<li><i>${i+1}</i><div><b>${esc(h)} :</b> ${esc(p)}</div></li>`).join('')}</ol>
+<div class="keep"><b>Ce que je retiens :</b> ${esc(g.keep)}<div class="words">${esc(g.words)}</div></div></div>`;
+
+const pal=[["#2b86c5","#fff"],["#f9c9dc","#12395c"],["#fff1c7","#12395c"],["#ef5f9c","#fff"],["#cfe7f7","#12395c"],["#fbd9e6","#12395c"],["#1f6fab","#fff"],["#ffd8e6","#12395c"],["#bfe0f5","#12395c"]];
+const folders=[];
+stages.forEach(s=>{
+const tot=s.rows.reduce((a,r)=>a+num(r[1]),0);
+const meta=`<div class="meta"><span>Stage ${s.n} · ${esc(s.place)}</span><span>${fmt(tot)} h · ${s.rows.length} semaines</span></div>`;
+folders.push({id:s.id,label:"Tableau de suivi",n:s.n,html:meta+`<div class="sheet"><div class="tbox"><table class="stack"><thead><tr>${s.head.map(h=>`<th scope="col">${esc(h)}</th>`).join('')}</tr></thead>
+<tbody>${s.rows.map(r=>`<tr>${r.map((c,i)=>`<td data-l="${esc(s.head[i])}">${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`});
+folders.push({id:s.id+"-retour",label:s.n==2?"Retour de mes tuteurs":"Retour de ma tutrice",n:s.n,html:meta+`<div class="note"><h3>${esc(s.tutor)} :</h3>${s.quote.map(p=>`<p>${esc(p)}</p>`).join('')}</div>`});
+folders.push({id:s.id+"-pepite",label:"Ma pépite de stage",n:s.n,html:meta+`<div class="sheet">${gemHtml(s.gem)}</div>`});
+});
+const drawer=document.getElementById('drawer');
+drawer.innerHTML=folders.map((f,i)=>`<div class="fold" id="${f.id}" style="--c:${pal[i][0]};--t:${pal[i][1]};z-index:${i+1}" data-o="${i%3}">
+<h3 class="tabrow"><button class="tab" aria-expanded="false" aria-controls="${f.id}-in"><small>Stage ${f.n}</small>${esc(f.label)}</button></h3>
+<div class="leaf"><div class="inner" id="${f.id}-in" hidden>${f.html}</div></div></div>`).join('');
+const open=(id,scroll)=>{
+const f=document.getElementById(id);if(!f||!f.classList.contains('fold'))return false;
+drawer.querySelectorAll('.fold').forEach(x=>{const on=x===f;x.querySelector('.inner').hidden=!on;x.querySelector('.tab').setAttribute('aria-expanded',on)});
+if(scroll)f.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+return true};
+drawer.addEventListener('click',e=>{const t=e.target.closest('.tab');if(!t)return;const id=t.closest('.fold').id;open(id,false);try{history.replaceState(null,'','#'+id)}catch(err){}});
+const fromHash=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h)open(h,true)};
+open('stage-1',false);fromHash();
+addEventListener('hashchange',fromHash);
+
+const b=document.getElementById('confort');
+const set=on=>{document.body.classList.toggle('confort',on);b.setAttribute('aria-pressed',on)};
+try{set(localStorage.getItem('confort')==='1')}catch(e){}
+b.addEventListener('click',()=>{const on=!document.body.classList.contains('confort');set(on);try{localStorage.setItem('confort',on?'1':'0')}catch(e){}});
+
+// logo : lettres à attraper et à lancer, elles reviennent à leur place
+{
+const hero=document.getElementById('haut');
+hero.querySelectorAll('[data-burst]').forEach(p=>{const[n,R,r]=p.dataset.burst.split(',').map(Number),pts=[];for(let i=0;i<n*2;i++){const a=Math.PI*i/n-Math.PI/2,d=i%2?r:R;pts.push((50+d*Math.cos(a)).toFixed(1)+','+(50+d*Math.sin(a)).toFixed(1))}p.setAttribute('points',pts.join(' '))});
+const wv=hero.querySelector('[data-waves]');if(wv)wv.innerHTML=[8,22,36,50,64,78,92].map(x=>`<path d="M${x} -6q8 6.25 0 12.5${'t0 12.5'.repeat(8)}"/>`).join('');
+// gros titres : chaque lettre devient une pièce colorée et penchée
+document.querySelectorAll('h2.big').forEach((h,hi)=>{const txt=h.textContent.trim();h.setAttribute('aria-label',txt);h.classList.add('lt');let n=hi*3;
+h.innerHTML=txt.split(/\s+/).map(w=>`<span class="w" aria-hidden="true">${[...w].map(c=>{n++;const r=((n*37)%13)-6;return `<span class="pc k${n%7}" style="--r0:${r}deg">${esc(c)}</span>`}).join('')}</span>`).join(' ')});
+const S=[...document.querySelectorAll('.pc')].map(el=>({el,box:el.closest('section,footer'),r0:parseFloat(el.style.getPropertyValue('--r0'))||0,x:0,y:0,r:0,vx:0,vy:0,vr:0,drag:false,free:0}));
+let raf=0,z=10;
+const paint=s=>{s.el.style.translate=`${s.x}px ${s.y}px`;s.el.style.rotate=`${s.r0+s.r}deg`};
+const go=()=>{if(!raf)raf=requestAnimationFrame(step)};
+function step(now){let moving=false;const B=new Map();
+for(const s of S){if(s.drag){moving=true;continue}
+let H=B.get(s.box);if(!H){H=s.box.getBoundingClientRect();B.set(s.box,H)}
+if(now<s.free){ // vol libre : gravité, frottement, rebonds sur les bords de la section
+s.vy+=.7;s.vx*=.99;s.vr*=.985;s.x+=s.vx;s.y+=s.vy;s.r+=s.vr;
+const minX=-s.bl,maxX=H.width-s.bw-s.bl,minY=-s.bt,maxY=H.height-s.bh-s.bt;
+if(s.x<minX){s.x=minX;s.vx*=-.6}else if(s.x>maxX){s.x=maxX;s.vx*=-.6}
+if(s.y<minY){s.y=minY;s.vy*=-.6}else if(s.y>maxY){s.y=maxY;s.vy*=-.55;s.vx*=.85;s.vr*=.8}
+moving=true}
+else{ // ressort : retour en place
+s.vx=(s.vx-s.x*.06)*.82;s.vy=(s.vy-s.y*.06)*.82;s.vr=(s.vr-s.r*.08)*.8;s.x+=s.vx;s.y+=s.vy;s.r+=s.vr;
+if(Math.abs(s.x)+Math.abs(s.y)+Math.abs(s.r)+Math.abs(s.vx)+Math.abs(s.vy)+Math.abs(s.vr)<.08){s.x=s.y=s.r=s.vx=s.vy=s.vr=0}else moving=true}
+paint(s)}
+raf=moving?requestAnimationFrame(step):0}
+S.forEach(s=>{const el=s.el;
+el.addEventListener('pointerdown',e=>{if(e.button>0)return;e.preventDefault();el.setPointerCapture(e.pointerId);
+const H=s.box.getBoundingClientRect(),R=el.getBoundingClientRect();
+s.bl=R.left-H.left-s.x;s.bt=R.top-H.top-s.y;s.bw=R.width;s.bh=R.height;
+s.drag=true;s.ox=e.clientX-s.x;s.oy=e.clientY-s.y;s.lt=performance.now();s.vx=s.vy=s.vr=0;s.moved=0;
+el.style.zIndex=++z;el.classList.add('grab');go()});
+el.addEventListener('pointermove',e=>{if(!s.drag)return;const t=performance.now(),dt=Math.max(8,t-s.lt),nx=e.clientX-s.ox,ny=e.clientY-s.oy;
+s.vx=s.vx*.3+(nx-s.x)/dt*16*.7;s.vy=s.vy*.3+(ny-s.y)/dt*16*.7;s.moved+=Math.abs(nx-s.x)+Math.abs(ny-s.y);
+s.x=nx;s.y=ny;s.lt=t;s.r+=(Math.max(-30,Math.min(30,s.vx*1.5))-s.r)*.25;paint(s)});
+const up=()=>{if(!s.drag)return;s.drag=false;el.classList.remove('grab');
+if(s.moved<4){s.vr+=(Math.random()<.5?-1:1)*14;s.vy-=6;s.free=0;go();return} // simple clic : petite secousse
+if(performance.now()-s.lt>90)s.vx=s.vy=0;
+const sp=Math.hypot(s.vx,s.vy),k=sp>45?45/sp:1;s.vx*=k;s.vy*=k;s.vr=s.vx*.9;
+s.free=performance.now()+700+Math.min(sp,45)*22;go()};
+el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up)});
+}
+
+// parallaxe : les étoiles, polaroïds et titres suivent doucement la souris
+if(matchMedia('(pointer:fine)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+document.querySelectorAll('.star,.pol,.job,.goal').forEach(el=>el.classList.add('px'));
+const root=document.documentElement;let tx=0,ty=0,x=0,y=0,raf=0;
+const tick=()=>{x+=(tx-x)*.08;y+=(ty-y)*.08;root.style.setProperty('--mx',x.toFixed(4));root.style.setProperty('--my',y.toFixed(4));
+raf=(Math.abs(tx-x)>.001||Math.abs(ty-y)>.001)?requestAnimationFrame(tick):0};
+addEventListener('mousemove',e=>{tx=e.clientX/innerWidth*2-1;ty=e.clientY/innerHeight*2-1;if(!raf)raf=requestAnimationFrame(tick)},{passive:true});
+document.addEventListener('mouseleave',()=>{tx=ty=0;if(!raf)raf=requestAnimationFrame(tick)});
+}
+}
+</script>
+</body>
+</html>
